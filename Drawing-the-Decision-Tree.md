@@ -5,7 +5,7 @@ This is a resource to document the sketching of the minimax decision tree. The t
 *Note this documentation assumes understanding of how the minimax algorithm works. See [this](https://cs.stanford.edu/people/eroberts/courses/soco/projects/2003-04/intelligent-search/minimax.html) reference for details.*
 
 ## Setup
-Once the intelligent computer player reaches a point with 4 or fewer moves to consider, the View Minimax button is enabled and the user can click on it to trigger the event listener.  The callback function which gets passed in, implements the [p5.js](https://www.p5js.org) instance mode to create a drawing canvas which enables us to use a coordinate system to draw shapes and figures without having to use a bunch of HTML elements.
+Once the intelligent computer player reaches a point with 4 or fewer moves to consider, the View Minimax button is enabled and the user can click on it to trigger the event listener.  The callback function which gets passed in, implements the [p5.js](https://www.p5js.org) instance mode to create a drawing canvas.  This enables us to use a coordinate system to draw shapes and figures without having to use a bunch of HTML elements.
 
 ```
 viewMinimax.addEventListener("click", startSketch);
