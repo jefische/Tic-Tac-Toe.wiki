@@ -35,4 +35,17 @@ With the start of the decision tree being a depth of 0, the algorithm steps thro
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
 
+The next step is to convert the `depthMapping` array into a nested format which we can use to recursively draw the tree. Taking our example from above, the nested array would look like the following:
 
+```
+let mapNested = [ [ [3],
+		    [3] 
+		  ],
+		  [  2,
+                    [3] 
+		  ],
+		  [  2,
+                    [3] 
+		  ]
+		];
+```
