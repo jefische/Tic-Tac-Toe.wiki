@@ -20,8 +20,10 @@ function startSketch() {
 	let myp5 = new p5(s, p5Container);
 }
 ```
-To draw the tree diagram there are two essential arrays required: a mapping array and a board states array.
+Next to begin drawing the tree diagram there are two essential arrays required: a mapping array and a board states array.
 
 ## Mapping Array
-The mapping array is created in a two step process. The first step is to keep track of the current depth of each minimax function call.
+The mapping array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. Take the example below:
+
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
 
