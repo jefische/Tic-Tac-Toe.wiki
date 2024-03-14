@@ -38,14 +38,18 @@ With the start of the decision tree being a depth of 0, the algorithm steps thro
 The next step is to convert the `depthMapping` array into a nested format which we can use to recursively draw the tree. Taking our example from above, the nested array would look like the following:
 
 ```
-let mapNested = [ [ [3],
-		    [3] 
-		  ],
-		  [  2,
-                    [3] 
-		  ],
-		  [  2,
-                    [3] 
-		  ]
-		];
+mapNested = [[[3],[3]],[2,[3]],[2,[3]]];
+
+OR
+
+mapNested = [ [ [3],
+                [3] 
+	      ],
+	      [  2,
+                [3] 
+	      ],
+	      [  2,
+                [3] 
+	      ]
+	    ];
 ```
