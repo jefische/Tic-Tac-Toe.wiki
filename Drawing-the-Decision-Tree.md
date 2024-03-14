@@ -53,4 +53,4 @@ mapNested = [ [ [3],
 	      ]
 	    ];
 ```
-The code for transforming this array uses a recursive function [mutateArray](js/sketch.js) which can be reviewed in the repository.
+The code for transforming this array uses a recursive function [mutateArray](https://github.com/jefische/Tic-Tac-Toe/blob/main/js/sketch.js?plain=1#L170) which can be reviewed in the repository.
