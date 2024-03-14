@@ -27,6 +27,12 @@ The mapping array is created in a two step process. The first step is to keep tr
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_game_13.png "13 function calls")
 
-The computer player is 'O' and the user is 'X' in the game shown above. The last move made is the square highlighted in yellow, which was the computer player. For the computer to make this decision, there were 3 open squares to consider. Let's review the tree diagram below for clarity:
+The computer player is 'O' and the user is 'X' in the game shown above. The last move made is the square highlighted in yellow, which was the computer player. For the computer to make this decision, there were 3 open squares to consider. As the minimax algorithm progresses, calls are made down a single possible game until and end state is reached, and then works it's way back up the branch. In this case the depth array would look like this:
+
+`depthMapping = [1,2,3,2,3,1,2,2,3,1,2,2,3];`
+
+ Let's review the tree diagram below for clarity:
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
+
+
