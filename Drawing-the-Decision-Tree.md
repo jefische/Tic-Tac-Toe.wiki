@@ -25,5 +25,5 @@ Next to begin drawing the tree diagram there are two essential arrays required: 
 ## Mapping Array
 The mapping array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. Take the example below:
 
-![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "Logo Title Text 1")
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "13 function calls")
 
