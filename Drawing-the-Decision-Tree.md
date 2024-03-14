@@ -31,7 +31,7 @@ The computer player is 'O' and the user is 'X' in the game shown above. The last
 
 `depthMapping = [1,2,3,2,3,1,2,2,3,1,2,2,3];`
 
- Let's review the tree diagram below for clarity:
+With the start of the decision tree being a depth of 0, the algorithm steps through a game simulation until reaching an end state which in this case happens at depth's 2 or 3. See the corresponding tree diagram below for clarity:
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
 
