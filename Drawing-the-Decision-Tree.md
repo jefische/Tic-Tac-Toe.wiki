@@ -54,3 +54,31 @@ mapNested = [ [ [3],
 	    ];
 ```
 The code for transforming this array uses a recursive function [mutateArray](https://github.com/jefische/Tic-Tac-Toe/blob/main/js/sketch.js?plain=1#L170) which can be reviewed in the repository. With the mutated array, the `drawTree` function will sketch all sibling nodes together before moving down the tree to the next nested structure. Note this ordering is not identical to the minimax algorithm ordering (shown in `depthMapping`) but does move top to bottom, left to right in a similar fashion.
+
+## Board States Array
+The board states array captures the current 'X' and 'O' positions in the game, at a particular state in the simulation. Thus for each game state or node that is sketched in the decision tree, a corresponding board state is captured in the `boardStates` array. This array is also a nested array, where each nested element represents all captured game states at a particular depth. Continuing with the same example as above, the `boardStates` array would look like the following:
+
+```
+boardStates = [
+	[	[-1,-1,1,1,1,undefined,-1,undefined,undefined]], // depth 0
+
+	[	[-1,-1,1,1,1,-99,-1,undefined,undefined],  // depth 1
+		[-1,-1,1,1,1,undefined,-1,-99,undefined],
+		[-1,-1,1,1,1,undefined,-1,undefined,-99]],
+
+	[	[-1,-1,1,1,1,-1,-1,99,undefined],  // depth 2
+		[-1,-1,1,1,1,-1,-1,undefined,99],
+		[-1,-1,1,1,1,99,-1,-1,undefined],
+		[-1,-1,1,1,1,undefined,-1,-1,99],
+		[-1,-1,1,1,1,99,-1,undefined,-1],
+		[-1,-1,1,1,1,undefined,-1,99,-1]],
+
+	[	[-1,-1,1,1,1,-1,-1,1,-99],  // depth 3
+		[-1,-1,1,1,1,-1,-1,-99,1],
+		[-1,-1,1,1,1,-99,-1,-1,1],
+		[-1,-1,1,1,1,-99,-1,1,-1]],
+
+];
+```
+
+(Note in the source code, the `boardStates` and `depthCount` array capture the same values with one being a deep clone of the other). 
