@@ -20,10 +20,10 @@ function startSketch() {
 	let myp5 = new p5(s, p5Container);
 }
 ```
-Next to begin drawing the tree diagram there are two essential arrays required: a mapping array and a board states array.
+Next to begin drawing the tree diagram there are two primary arrays required: a mapping array and a board states array.
 
 ## Mapping Array
-The mapping array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. Take the example below:
+The mapping array is essentially a multi-dimensional array which acts as a skeleton for the tree structure, wherein nodes that branch out from a parent node (generating additional game states) are represented as nested elements under the parent. This array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. Take the example below:
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_game_13.png "13 function calls")
 
@@ -31,11 +31,11 @@ The computer player is 'O' and the user is 'X' in the game shown above. The last
 
 `depthMapping = [1,2,3,2,3,1,2,2,3,1,2,2,3];`
 
-With the start of the decision tree being a depth of 0, the algorithm steps through a game simulation until reaching an end state which in this case happens at depth's 2 or 3. See the corresponding tree diagram below for clarity:
+With the start of the decision tree being a depth of 0, the algorithm steps through a game simulation until reaching an end state which in this example happens at depth's 2 or 3. See the corresponding tree diagram below for clarity:
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
 
-The next step is to convert the `depthMapping` array into a nested format which we can use to recursively draw the tree. Taking our example from above, the nested array would look like the following:
+The next step is to convert the `depthMapping` array into a nested format which we can use to recursively draw the tree. Using the same example from above, the nested array would look like the following:
 
 ```
 mapNested = [[[3],[3]],[2,[3]],[2,[3]]];
