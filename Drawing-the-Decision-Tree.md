@@ -83,4 +83,7 @@ boardStates = [
 
 In each game captured, 1 represents an 'X', -1 represents an 'O', 99 represents an 'X' as the last move made, -99 represents an 'O' as the last move made, and undefined are empty squares. As a side note, in the source code the `boardStates` and `depthCount` arrays are the same with one being a deep clone of the other. 
 
-## drawTree() Function
+## The drawTree Function
+With the two primary arrays created, the `drawTree` function can use the mapping and game states to sketch the decision tree. This function takes 5 arguments: the mapping array, an initial x-coordinate from the canvas, a current depth integer, a row spacing integer, and a height spacing integer.
+
+
