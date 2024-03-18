@@ -23,7 +23,7 @@ function startSketch() {
 Next to begin drawing the tree diagram there are two primary arrays required: a mapping array and a board states array.
 
 ## Mapping Array
-The mapping array is essentially a multi-dimensional array which acts as a skeleton for the tree structure, wherein nodes that branch out from a parent node (generating additional game states) are represented as nested elements under the parent. This array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. Take the example below:
+The mapping array is essentially a multi-dimensional array which acts as a skeleton for the tree structure, wherein nodes that branch out from a parent node (generating additional game states) are represented as nested elements under the parent. This array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. In the source code this tracking is stored in the `depthMapping` array. Take the example below:
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_game_13.png "13 function calls")
 
@@ -53,4 +53,4 @@ mapNested = [ [ [3],
 	      ]
 	    ];
 ```
-The code for transforming this array uses a recursive function [mutateArray](https://github.com/jefische/Tic-Tac-Toe/blob/main/js/sketch.js?plain=1#L170) which can be reviewed in the repository.
+The code for transforming this array uses a recursive function [mutateArray](https://github.com/jefische/Tic-Tac-Toe/blob/main/js/sketch.js?plain=1#L170) which can be reviewed in the repository. With the mutated array, the `drawTree` function will sketch all sibling nodes together before moving down the tree to the next nested structure. Note this ordering is not identical to the minimax algorithm ordering (shown in `depthMapping`) but does move top to bottom, left to right in a similar fashion.
