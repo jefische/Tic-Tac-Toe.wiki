@@ -86,6 +86,12 @@ In each game captured, 1 represents an 'X', -1 represents an 'O', 99 represents 
 ## The drawTree Function
 With the two primary arrays created, the `drawTree` function can use the mapping and game states to sketch the decision tree. This function takes 5 arguments: the mapping array, an initial x-coordinate from the canvas, a current depth integer, a row spacing integer, and a height spacing integer.
 
+```
+sketch.drawTree = function(mapArray, corner, depth, spacing, height) {
+     ...
+}
+```
+
 When thinking through the logic to drawing a decision tree systematically, the positioning and spacing aspect between boards becomes quite challenging as terminal nodes (i.e. game end states) can be reached at different depths for a single tree. Thus while the following solution works for trees with 60 or fewer nodes, it is by no means the only way to space the nodes or even the most effective way. One can imagine there is a much cleaner mathematical approach which could scale to larger trees if desired.
 
 Nonetheless, this solution starts with a single x-coordinate which in the source code is represented as `firstCornerX` and is the second argument passed to `drawTree`. `firstCornerX` centers the initial board at the top of the canvas. In a p5.js canvas the x-values increase from left to right, and the y-values increase from top to bottom. Importantly the origin (0,0) is the top left corner of the canvas, and negative values simply wrap around the canvas moving right to left, bottom to top. As mentioned previously, the initial board is the top of the tree which is depth 0, and can be thought of as the root node. Each branch down the tree then represents the next depth. 
