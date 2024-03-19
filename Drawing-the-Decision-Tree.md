@@ -90,7 +90,7 @@ When thinking through the logic to drawing a decision tree systematically, the p
 
 Nonetheless, this solution starts with a single x-coordinate which in the source code is represented as `firstCornerX` and is the second argument passed to `drawTree`. `firstCornerX` centers the initial board at the top of the canvas. In a p5.js canvas the x-values increase from left to right, and the y-values increase from top to bottom. Importantly the origin (0,0) is the top left corner of the canvas, and negative values simply wrap around the canvas moving right to left, bottom to top. As mentioned previously, the initial board is the top of the tree which is depth 0, and can be thought of as the root node. Each branch down the tree then represents the next depth. 
 
-The width of the tree is determined by identifying the depth with the most number of nodes, which will often be depth 2, and adding a spacing multiplier.  To illustrate let's work with the same example from before. As shown below, depth 0 is always 1 node, depth 1 has 3 nodes, depth 2 has 6 nodes, and depth 3 has 4 nodes.
+How to size each node can be solved by first considering the width of the tree. This is determined by identifying the depth with the most number of nodes, which will often be depth 2, and adding a spacing multiplier.  To illustrate let's work with the same example from before. As shown below, depth 0 is always 1 node, depth 1 has 3 nodes, depth 2 has 6 nodes, and depth 3 has 4 nodes.
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
 
