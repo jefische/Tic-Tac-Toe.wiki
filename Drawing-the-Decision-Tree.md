@@ -100,7 +100,9 @@ Because depth 2 has the most number of nodes, the width of the tree needs to acc
 dimX = sketch.width/(maxColumns*2.5);
 ```
 
-The fourth argument is the row spacing value which is the most challenging. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Additionally, spacing between child nodes of the same parent is different than spacing between child nodes of different parents.
+The fourth argument is the row spacing value which is the most challenging. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Additionally, spacing between child nodes of the same parent is different than spacing between child nodes of different parents. To see this more clearly consider the following example with 46 nodes.
+
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_46.png "decision tree")
 
 An arbitrary initial height (y-value) of 10 is passed in to draw the first board, then each subsequent depth a fixed height value can be used to move down the tree. 
 
