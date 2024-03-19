@@ -94,7 +94,13 @@ How to size each node can be solved by first considering the width of the tree. 
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
 
-Because depth 2 has the most number of nodes, the width of the tree needs to accommodate at least this many nodes along with sufficient space between them. This is reflected in the source code by setting the size dimension of each node to be the width of the viewport divided by the product of the max nodes per depth and a spacing factor.
+Because depth 2 has the most number of nodes, the width of the tree needs to accommodate at least this many nodes along with sufficient space between them. This is reflected in the source code by setting the size dimension of each node to be the width of the viewport divided by the product of the max nodes per depth and a spacing factor. For example:
+
+```
+dimX = sketch.width/(maxColumns*2.5);
+```
+
+The fourth argument is the row spacing value which is the most challenging. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Additionally, spacing between child nodes of the same parent is different than spacing between child nodes of different parents.
 
 An arbitrary initial height (y-value) of 10 is passed in to draw the first board, then each subsequent depth a fixed height value can be used to move down the tree. 
 
