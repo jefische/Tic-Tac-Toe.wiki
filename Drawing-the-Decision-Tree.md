@@ -114,7 +114,7 @@ To handle this the spacing needs to shrink as we move down the tree. With 4 node
 
 Let's step through some of the nuance for the board above:
 
-With 4 nodes in depth 1, spacing of 11 divides into depth 2 to provide an updated spacing of 5.5 (i.e. 11/2), which ultimately is too big. A spacing of 5.5 leads to overlapping game states and thus we subtract 4 units of spacing (2 from each spacing length) to get an updated spacing value of 3.5. This fixes the overlapping issue with 4 nodes, and note this updated is reflected for `subRowLength`, the x-value for spacing node corners, the branches, and the next `newCorner` argument passed to `drawTree`. With 3 nodes however, spacing of 5.5 is sufficient creating a spacing of 4.5 between nodes.
+With 4 nodes in depth 1, spacing of 11 divides into depth 2 to provide an updated spacing of 5.5 (or 4.5 units between boards), which ultimately is too big. This leads to a `subRowLength` of 12 (5.5*2 + 1) which causes overlapping game states with other node families in the same depth. Thus we subtract 4 units of total spacing (2 from each spacing length) to get an updated spacing value of 3.5 (or 2.5 units between boards). This fixes the overlapping issue with 4 nodes, and also updates `subRowLength`, the x-value for spacing node corners, the branches, and the next `newCorner` argument passed to `drawTree`. With 3 nodes however, spacing of 5.5 is sufficient creating a spacing of 4.5 between nodes.
 
 An arbitrary initial height (y-value) of 10 is passed in to draw the first board, then each subsequent depth a fixed height value can be used to move down the tree. 
 
