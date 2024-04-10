@@ -110,11 +110,11 @@ The fourth argument is the row spacing value which is the most challenging. The 
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_46.png "decision tree")
 
-To handle this the spacing needs to shrink as we move down the tree. With 4 nodes in depth 1 the default spacing value is 11, which means that from the corner of one board to the next is 11 units (10 units between boards). With 3 nodes in depth 1 the default spacing is 5. Dividing the spacing by the depth provides an updated spacing value for subsequent recursive calls to `depthTree`.
+To handle this the spacing needs to shrink as we move down the tree. With 4 nodes in depth 1 the default spacing value is 11, which means that from the corner of one board to the next is 11 units (10 units between boards). Alternatively with 3 nodes in depth 1 the default spacing is 5. Dividing the spacing by the depth provides an updated spacing value for subsequent recursive calls to `depthTree`.
 
-Let's step through some of the nuance for the board above:
+For more clarity, let's step through some of the nuance for the board above:
 
-With 4 nodes in depth 1, spacing of 11 divides into depth 2 to provide an updated spacing of 5.5 (or 4.5 units between boards), which ultimately is too big. This leads to a `subRowLength` of 12 (5.5*2 + 1) which causes overlapping game states with other node families in the same depth. Thus we subtract 4 units of total spacing (2 from each spacing length) to get an updated spacing value of 3.5 (or 2.5 units between boards). This fixes the overlapping issue with 4 nodes, and also updates `subRowLength`, the x-value for spacing node corners, the branches, and the next `newCorner` argument passed to `drawTree`. With 3 nodes however, spacing of 5.5 is sufficient creating a spacing of 4.5 between nodes.
+With 4 nodes in depth 1, spacing of 11 divides into depth 2 to provide an updated spacing of 5.5 (or 4.5 units between boards), which ultimately is too big. This leads to a `subRowLength` of 12 (5.5*2 + 1) which causes overlapping game states with other node families in the same depth. To fix this we subtract 4 units of total spacing (2 from each spacing length) to get an updated spacing value of 3.5 (or 2.5 units between boards). This corrects the overlapping issue, and also updates `subRowLength`, the x-value for spacing node corners, the branches, and the next `newCorner` argument passed to `drawTree`. With 3 nodes however, spacing of 5.5 is sufficient creating a spacing of 4.5 between nodes and no overlap.
 
 For the fifth argument, an arbitrary initial height (y-value) of 10 is passed in to draw the first board, then each subsequent depth a fixed height value is used to move down the tree. 
 
