@@ -106,7 +106,7 @@ Because depth 2 has the most number of nodes, the width of the tree needs to acc
 dimX = sketch.width/(maxColumns*2.5);
 ```
 
-The fourth argument is the row spacing value which is the most challenging. The row spacing value is used to separate sibling nodes and also to calculate the row length required for each node family. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Furthermore, we want to center align child nodes underneath their parent nodes without overlapping with other nodes in the same depth. To see this more clearly consider the following example with 46 nodes.
+The fourth argument is the row spacing value which is the most challenging. The row spacing value is used to separate sibling nodes and also to calculate the row length required for each node family. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Furthermore, we want to center align child nodes underneath their parent nodes without overlapping other node families in the same depth. To see this more clearly consider the following example with 46 nodes.
 
 ![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_46.png "decision tree")
 
