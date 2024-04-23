@@ -25,7 +25,7 @@ Next to begin drawing the tree diagram there are two primary arrays required: a 
 ## Mapping Array
 The mapping array is essentially a multi-dimensional array which acts as a skeleton for the tree structure, wherein nodes that branch out from a parent node (generating additional game states) are represented as nested elements under the parent. This array is created in a two step process. The first step is to keep track of the current depth of each minimax function call as they are made. This creates a sequential trail to link game states with the correct branch and parent node. In the source code this tracking is stored in the `depthMapping` array. Take the example below:
 
-![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_game_13.png "13 function calls")
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_game_13_v2.png "13 function calls")
 
 The computer player is 'O' and the user is 'X' in the game shown above. The last move made is the square highlighted in yellow, which was the computer player. For the computer to make this decision, there were 3 open squares to consider. As the minimax algorithm progresses, calls are made down a single possible game until an end state is reached, and then works it's way back up the branch. In this case the depth array would look like this:
 
