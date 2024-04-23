@@ -33,7 +33,7 @@ The computer player is 'O' and the user is 'X' in the game shown above. The last
 
 With the start of the decision tree being a depth of 0, the algorithm steps through a game simulation until reaching an end state which in this example happens at depth's 2 or 3. See the corresponding tree diagram below for clarity:
 
-![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13_v2.png "decision tree")
 
 The next step is to convert the `depthMapping` array into a nested format which we can use to recursively draw the tree. Using the same example from above, the nested array would look like the following:
 
@@ -98,7 +98,7 @@ Nonetheless, this solution starts with a single x-coordinate which in the source
 
 How to size each node can be solved by first considering the width of the tree. This is determined by identifying the depth with the most number of nodes, which will often be depth 2, and adding a spacing multiplier.  To illustrate let's work with the same example from before. As shown below, depth 0 is always 1 node, depth 1 has 3 nodes, depth 2 has 6 nodes, and depth 3 has 4 nodes.
 
-![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13.png "decision tree")
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_13_v2.png "decision tree")
 
 Because depth 2 has the most number of nodes, the width of the tree needs to accommodate at least this many nodes along with sufficient space between them. This is reflected in the source code by setting the size dimension of each node to be the width of the viewport divided by the product of the max nodes per depth and a spacing factor. For example:
 
@@ -108,7 +108,7 @@ dimX = sketch.width/(maxColumns*2.5);
 
 The fourth argument is the row spacing value which is the most challenging. The row spacing value is used to separate sibling nodes and also to calculate the row length required for each node family. Using the same example above, moving from depth 1 to depth 2 it becomes clear that the spacing between nodes on the x-axis changes. Furthermore, we want to center align child nodes underneath their parent nodes without overlapping other node families in the same depth. To see this more clearly consider the following example with 46 nodes.
 
-![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_46.png "decision tree")
+![alt text](https://github.com/jefische/Tic-Tac-Toe/blob/main/assets/TTT_tree_46_v2.png "decision tree")
 
 To handle this the spacing needs to shrink as we move down the tree. With 4 nodes in depth 1 the default spacing value is 11, which means that from the corner of one board to the next is 11 units (10 units between boards). Alternatively with 3 nodes in depth 1 the default spacing is 5. Dividing the spacing by the depth provides an updated spacing value for subsequent recursive calls to `depthTree`.
 
